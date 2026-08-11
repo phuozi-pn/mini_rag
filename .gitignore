@@ -1,0 +1,33 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+
+# 工具缓存
+.ruff_cache/
+.pytest_cache/
+
+# 本地数据库
+*.db
+*.sqlite3
+
+# 上传的文件
+uploads/
+
+# 编辑器 / 系统杂项
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

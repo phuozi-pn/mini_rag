@@ -1,0 +1,31 @@
+FastAPI 学习笔记
+
+一、什么是 FastAPI
+FastAPI 是一个现代、高性能的 Python Web 框架，专门用于构建 API。
+它基于标准的 Python 类型提示，并使用 Starlette 和 Pydantic 作为底层组件。
+FastAPI 支持异步编程，适合高并发场景。
+
+二、依赖注入
+FastAPI 通过 Depends 声明依赖。
+例如：把当前登录用户、数据库会话等对象注入到路由函数参数中。
+写法类似：def read_items(user: User = Depends(get_current_user))。
+依赖注入的好处是解耦、可测试、可复用。
+
+三、JWT 认证
+常见做法是：用户登录成功后，服务端签发 JWT access_token。
+客户端之后在请求头里携带 Authorization: Bearer <token>。
+服务端解码 token，取出用户 ID，再查询数据库确认用户存在。
+密码本身不会放进 token，只会存 password_hash。
+
+四、知识库问答（RAG）
+RAG 的完整流程是：上传文档 -> 解析文本 -> 切分成 chunk -> 向量化 -> 检索相关片段 -> 交给大模型生成答案。
+检索到的片段要作为「参考资料」提供给模型，并要求模型只根据资料回答。
+如果资料里找不到答案，模型应直接说明无法回答，而不是编造。
+答案中可以用 [1]、[2] 标注引用来源，方便用户核对。
+
+五、常见状态码
+201 Created：资源创建成功，例如注册用户、创建知识库。
+202 Accepted：请求已接受，但处理可能还在后台进行，例如上传文档后异步解析。
+401 Unauthorized：未登录或 token 无效。
+404 Not Found：资源不存在，或无权访问时故意返回不存在。
+422 Unprocessable Entity：请求参数校验失败，例如密码太短、文件类型不支持。

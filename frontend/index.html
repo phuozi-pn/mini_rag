@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>知识库问答</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">KB Chat</div>
+        <div id="user-bar" class="user-bar hidden">
+          <span id="user-email"></span>
+          <button id="logout-btn" type="button" class="btn ghost">退出</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="view-auth" class="panel">
+          <h1>登录 / 注册</h1>
+          <p class="hint">用邮箱注册后即可创建知识库、上传文档并提问。</p>
+          <form id="auth-form" class="stack">
+            <label>
+              邮箱
+              <input id="auth-email" type="email" required autocomplete="username" />
+            </label>
+            <label>
+              密码（至少 8 位）
+              <input
+                id="auth-password"
+                type="password"
+                required
+                minlength="8"
+                autocomplete="current-password"
+              />
+            </label>
+            <div class="row">
+              <button type="submit" class="btn primary" data-mode="login">登录</button>
+              <button type="button" class="btn" id="register-btn">注册</button>
+            </div>
+          </form>
+          <p id="auth-error" class="error"></p>
+        </section>
+
+        <section id="view-home" class="panel hidden">
+          <div class="row between">
+            <h1>我的知识库</h1>
+            <button id="refresh-kb-btn" type="button" class="btn ghost">刷新</button>
+          </div>
+
+          <form id="create-kb-form" class="stack box">
+            <strong>新建知识库</strong>
+            <label>
+              名称
+              <input id="kb-name" type="text" required maxlength="100" />
+            </label>
+            <label>
+              描述（可选）
+              <input id="kb-desc" type="text" maxlength="500" />
+            </label>
+            <button type="submit" class="btn primary">创建</button>
+          </form>
+
+          <ul id="kb-list" class="list"></ul>
+        </section>
+
+        <section id="view-kb" class="panel hidden">
+          <button id="back-home-btn" type="button" class="btn ghost">← 返回列表</button>
+          <h1 id="kb-title">知识库</h1>
+          <p id="kb-subtitle" class="hint"></p>
+
+          <div class="grid-2">
+            <div class="box stack">
+              <strong>上传文档</strong>
+              <p class="hint">
+                支持 .txt / .md / .pdf。演示可用仓库内
+                <code>samples/fastapi_notes.txt</code>。
+              </p>
+              <input id="file-input" type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" />
+              <button id="upload-btn" type="button" class="btn primary">上传并处理</button>
+              <p id="upload-status" class="hint"></p>
+
+              <strong>文档列表</strong>
+              <p id="doc-empty-hint" class="hint">还没有文档时，先上传再提问。</p>
+              <ul id="doc-list" class="list compact"></ul>
+            </div>
+
+            <div class="box stack">
+              <strong>提问</strong>
+              <p id="ask-ready-hint" class="hint">至少有一份状态为 ready 的文档后再提问，效果最好。</p>
+              <label>
+                问题
+                <textarea id="question-input" rows="4" placeholder="例如：FastAPI 的依赖注入怎么用？"></textarea>
+              </label>
+              <button id="ask-btn" type="button" class="btn primary">提问</button>
+              <p id="ask-status" class="hint"></p>
+
+              <div id="answer-box" class="answer hidden">
+                <h2>回答</h2>
+                <div id="answer-text"></div>
+                <h3>引用</h3>
+                <ol id="citation-list"></ol>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <p id="toast" class="toast hidden"></p>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

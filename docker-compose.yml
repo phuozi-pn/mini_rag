@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # 容器内路径；覆盖本地相对路径习惯
+      DATABASE_URL: sqlite:////data/kb.db
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - kb-data:/data
+    restart: unless-stopped
+
+volumes:
+  kb-data:
